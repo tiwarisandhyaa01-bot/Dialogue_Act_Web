@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dialogue Act Classifier</title>
+
+    <!-- CSS link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Dialogue Act Classification</h1>
+        <p class="subtitle">Predict the intent of a customer message</p>
+
+<form method="post">
+    <input type="text" id="msg" name="message" placeholder="Enter customer message" required>
+
+    <button type="submit" class="predict-btn" onclick="startLoading(this)">
+        <span class="btn-text">Predict</span>
+        <span class="loader"></span>
+    </button>
+    <button id="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+
+</form>
+
+
+        <div class="examples">
+            <p>Try examples:</p>
+            <button type="button" onclick="fillText('I want a refund')">Refund</button>
+            <button type="button" onclick="fillText('Where is my order?')">Question</button>
+            <button type="button" onclick="fillText('Thank you for your support')">Closing</button>
+        </div>
+
+{% if prediction %}
+<div class="result {{ prediction }}">
+    {% if prediction == 'greeting' %}
+        👋 Greeting
+    {% elif prediction == 'question' %}
+        ❓ Question
+    {% elif prediction == 'complaint' %}
+        ⚠️ Complaint
+    {% elif prediction == 'request' %}
+        🙏 Request
+    {% elif prediction == 'closing' %}
+        ✅ Closing
+    {% else %}
+        {{ prediction }}
+    {% endif %}
+</div>
+    {% endif %}
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+
+        // Change button text
+            const btn = document.getElementById("theme-toggle");
+            if (document.body.classList.contains("dark-mode")) {
+            btn.innerText = "☀️ Light Mode";
+            } else {
+            btn.innerText = "🌙 Dark Mode";
+            }
+        }
+    </script>
+    <script>
+        function fillText(text) {
+            document.getElementById("msg").value = text;
+        }
+    </script>
+
+</body>
+</html>
+
+

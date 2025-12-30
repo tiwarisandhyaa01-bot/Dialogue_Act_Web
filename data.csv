@@ -1,0 +1,10 @@
+text,label
+Hello,greeting
+Hi,greeting
+Where is my order?,question
+How can I reset my password?,question
+I want a refund,request
+Please cancel my order,request
+My product is damaged,complaint
+Thank you for your help,closing
+Thanks a lot,closing
